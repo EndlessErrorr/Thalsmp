@@ -234,6 +234,92 @@
 
 
         /* ========================================
+           AESTHETICS LINK
+           Sits just below the lore box.
+        ======================================== */
+
+        #aestheticsLink {
+
+            position: absolute;
+
+            top: 100%;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            margin-top: 3vh;
+
+            padding: 12px 16px;
+
+            font-family:
+                "Press Start 2P",
+                monospace;
+
+            font-size:
+                clamp(7px, 0.9vw, 12px);
+
+            line-height: 1.6;
+
+            text-align: center;
+
+            white-space: nowrap;
+
+            color: #fff;
+
+            text-decoration: none;
+
+            background:
+                rgba(0, 0, 0, 0.55);
+
+            border: 2px solid #fff;
+
+            cursor: pointer;
+
+            pointer-events: auto;
+
+            z-index: 10;
+
+            transition:
+                background 0.15s ease,
+                color 0.15s ease,
+                transform 0.15s ease;
+
+        }
+
+
+        #aestheticsLink:hover {
+
+            background: #fff;
+
+            color: #111;
+
+            transform:
+                translateX(-50%)
+                scale(1.05);
+
+        }
+
+
+        #aestheticsLink:active {
+
+            transform:
+                translateX(-50%)
+                scale(0.97);
+
+        }
+
+
+        #aestheticsLink:focus-visible {
+
+            outline: 3px solid #fff;
+
+            outline-offset: 3px;
+
+        }
+
+
+        /* ========================================
            THREE.JS CANVAS
         ======================================== */
 
@@ -358,6 +444,14 @@
 
 
             </div>
+
+
+            <a
+                id="aestheticsLink"
+                href="aesthetics.html"
+            >
+                Realm Aesthetics &amp; Societies
+            </a>
 
         </div>
 
