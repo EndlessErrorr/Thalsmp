@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Kingdom of Viridelle | ThalSMP 2</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            background: #000;
+        }
+
+        body {
+            overflow-x: hidden;
+            font-family: "Pixelify Sans", sans-serif;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #page {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            box-sizing: border-box;
+            padding: 7vh 0 10vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        #loreBoxContainer {
+            position: relative;
+            width: min(78vw, 950px);
+        }
+
+        #loreTop, #loreBottom {
+            display: block;
+            width: 100%;
+            height: auto;
+            image-rendering: pixelated;
+        }
+
+        #loreMiddle {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .middlePiece {
+            display: block;
+            width: 100%;
+            height: auto;
+            image-rendering: pixelated;
+        }
+
+        #boxContent {
+            position: absolute;
+            left: 8.08%;
+            top: 0;
+            width: 83.83%;
+            box-sizing: border-box;
+            padding: 8% 4% 7%;
+            text-align: center;
+        }
+
+        #pageTitle {
+            margin: 0 0 3vh;
+            font-family: "Press Start 2P", monospace;
+            font-size: clamp(18px, 3.2vw, 40px);
+            line-height: 1.5;
+            color: #386b2b;
+            text-shadow:
+                2px 2px 0 rgba(255,255,255,0.45),
+                3px 3px 0 rgba(0,0,0,0.12);
+        }
+
+        .sectionTitle {
+            margin: 0 0 2vh;
+            font-family: "Press Start 2P", monospace;
+            font-size: clamp(15px, 2.3vw, 28px);
+            line-height: 1.5;
+            color: #386b2b;
+        }
+
+        .bodyText {
+            margin: 0 auto;
+            max-width: 800px;
+            font-size: clamp(13px, 1.35vw, 18px);
+            line-height: 1.9;
+            color: #6fa85b;
+        }
+
+        .bodyText strong {
+            color: #386b2b;
+            font-weight: 700;
+        }
+
+
+        .bodyText + .bodyText {
+            margin-top: 1.6vh;
+        }
+
+        .subTitle {
+            margin: 3vh 0 1.2vh;
+            font-size: clamp(15px, 1.6vw, 22px);
+            font-weight: 700;
+            color: #578c49;
+        }
+
+        .placeholder {
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        .divider {
+            margin: 2.2vh 0;
+            font-family: "Times New Roman", serif;
+            font-size: clamp(14px, 1.5vw, 20px);
+            line-height: 1;
+            color: #6fa85b;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .navButtons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 3vh;
+        }
+
+        .navButton {
+            display: inline-block;
+            font-family: "Press Start 2P", monospace;
+            font-size: clamp(7px, 0.8vw, 11px);
+            color: #386b2b;
+            text-decoration: none;
+            background: rgba(0, 0, 0, 0.35);
+            border: 2px solid #386b2b;
+            padding: 12px 16px;
+            transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+        }
+
+        .navButton:hover {
+            background: #386b2b;
+            color: #111;
+            transform: scale(1.05);
+        }
+
+        .navButton:active { transform: scale(0.95); }
+
+        .navButton:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 600px) {
+            #page { padding-top: 5vh; padding-bottom: 8vh; }
+            #boxContent { padding: 8%; }
+            .divider { margin: 1.8vh 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="page">
+    <div id="loreBoxContainer">
+
+        <img id="loreTop" src="https://i.imgur.com/rkZjDca.png" alt="">
+        <div id="loreMiddle"></div>
+        <img id="loreBottom" src="https://i.imgur.com/wgdAJjF.png" alt="">
+
+        <div id="boxContent">
+
+            <h1 id="pageTitle">The Kingdom of Viridelle</h1>
+
+            <p class="bodyText">Viridelle is the main kingdom of the Overworld. Its supreme authority is <strong>Sylvara, Architect of the Overworld</strong>.</p>
+
+            <p class="bodyText">Its aesthetic is traditional fantasy mixed with enchanted fantasy: medieval castles, knights, noble families, enchanted forests, magical creatures, and more.</p>
+
+            <div class="divider">°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･</div>
+
+            <h2 class="sectionTitle">The Monarchy</h2>
+
+            <p class="bodyText">Sylvara is the supreme ruler of Viridelle, but as an Architect, she cannot dedicate all her time to actively governing the kingdom. Instead, she appoints a royal family to govern in her absence.</p>
+
+            <p class="bodyText">The position of King, Queen, or Ruler is hereditary within the royal bloodline. The royal family is treated with considerable respect and holds a prestigious position within the kingdom. However, their right to rule ultimately comes from Sylvara, not simply their bloodline.</p>
+
+            <div class="subTitle">Changing Royal Families</div>
+
+            <p class="bodyText">Sylvara has the authority to remove a royal family from the throne if they fail to uphold their responsibilities. This could happen if a ruler is consistently poor at governing, abuses their authority, mistreats inhabitants, attempts to overthrow Sylvara, or acts against her wishes.</p>
+
+            <p class="bodyText">When a royal family loses the throne, Sylvara personally selects an entirely new family to establish the next royal bloodline. Former royal families may retain some of their wealth and social standing, but they no longer hold royal authority. Royal bloodlines have changed throughout Viridelle's history.</p>
+
+            <div class="subTitle">The Current Royal Family</div>
+
+            <p class="bodyText">The current royal bloodline is an elven family. The kingdom is jointly ruled by twin siblings, <strong>Sereil Inarora</strong> and <strong>Alelessa Inarora</strong>. Sereil is nonbinary and presents masculine. Alelessa is a girl. Both hold equal authority and share responsibility for governing Viridelle.</p>
+
+            <p class="bodyText">Their family has ruled Viridelle for thousands of years under Sylvara's authority.</p>
+
+            <div class="subTitle">Public Opinion</div>
+
+            <p class="bodyText">Neither ruler has done anything particularly wrong or given Sylvara reason to remove their family from the throne. However, they aren't especially popular with the general public. Both are somewhat snooty and can come across as arrogant or out of touch with ordinary people.</p>
+
+            <p class="bodyText">Despite their unpopularity, they remain the legitimate rulers of Viridelle.</p>
+
+            <div class="divider">°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･</div>
+
+            <h2 class="sectionTitle">The Royal Guard</h2>
+
+            <p class="bodyText">The Royal Guard is an organization dedicated to protecting Sylvara and upholding her interests. Their loyalty to Sylvara takes priority over any orders given by the monarch. If the Crown Ruler were to attempt a coup against Sylvara, the Royal Guard would be obligated to stop them. The Royal Guard also protects the kingdom and its inhabitants.</p>
+
+            <div class="subTitle">Joining the Royal Guard</div>
+
+            <p class="bodyText">Becoming a member of the Royal Guard requires years of training and dedication. Anyone can pursue knighthood through the kingdom's traditional training system. The traditional progression is:</p>
+
+            <p class="bodyText"><strong>Page:</strong> Young recruits learn discipline, etiquette, basic combat, and their responsibilities.</p>
+
+            <p class="bodyText"><strong>Squire:</strong> Recruits receive advanced combat training and serve under experienced knights.</p>
+
+            <p class="bodyText"><strong>Knight:</strong> After completing their training and proving themselves, recruits can officially become knights.</p>
+
+            <p class="bodyText"><strong>Royal Guard:</strong> Experienced knights can apply to join the Royal Guard and undergo additional evaluations to determine whether they are suitable for the position.</p>
+
+            <p class="bodyText">Those accepted receive specialized training focused on protecting Sylvara, serving the kingdom, and fulfilling the Royal Guard's responsibilities.</p>
+
+            <div class="subTitle">Royal Guard Leadership</div>
+
+            <p class="bodyText">The Royal Guard is led by a Commander, who oversees the organization and its members. <strong>Payton</strong> is currently the Commander of the Royal Guard. She is the first fairy to ever hold this position.</p>
+
+            <div class="divider">°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･</div>
+
+            <h2 class="sectionTitle">The Nobility</h2>
+
+            <p class="bodyText">Viridelle is divided into territories known as burgs. Each burg is governed by a noble who is responsible for the communities within their territory. Burgs can vary greatly in size. Some may contain multiple villages and settlements, while others may consist of just one village. Nobles ultimately answer to the Crown Ruler.</p>
+
+            <div class="subTitle">Pabu</div>
+
+            <p class="bodyText">Pabu is a burg governed by Payton. It currently consists of a single village. Payton holds authority over Pabu and is responsible for its inhabitants. Her position as a noble is separate from her position as Commander of the Royal Guard.</p>
+
+            <div class="divider">°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･</div>
+
+            <h2 class="sectionTitle">Sylvara and Religion</h2>
+
+            <p class="bodyText">Sylvara is more than just the creator and ruler of Viridelle. She is also regarded as a goddess by its inhabitants. She is:</p>
+
+            <p class="bodyText"><strong>Beloved:</strong> The people care deeply for her and appreciate everything she has created.</p>
+
+            <p class="bodyText"><strong>Respected:</strong> Her authority and power are recognized throughout the kingdom.</p>
+
+            <p class="bodyText"><strong>Worshipped:</strong> She is regarded as a divine figure, with religious practices and traditions dedicated to her.</p>
+
+            <p class="bodyText">Her influence is woven into everyday life, culture, celebrations, and traditions throughout Viridelle.</p>
+
+            <div class="divider">°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･</div>
+
+            <div class="navButtons">
+                <a class="navButton" href="overworld.html">Return to Overworld</a>
+                <a class="navButton" href="relms.html">Return to Realms</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<script type="module">
+    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
+
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+        75,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        100
+    );
+
+    camera.position.set(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    renderer.domElement.style.position = "fixed";
+    renderer.domElement.style.top = "0";
+    renderer.domElement.style.left = "0";
+    renderer.domElement.style.width = "100vw";
+    renderer.domElement.style.height = "100vh";
+    renderer.domElement.style.pointerEvents = "none";
+    renderer.domElement.style.zIndex = "0";
+
+    document.body.appendChild(renderer.domElement);
+
+    /* Overworld panorama */
+
+    const panoramaURLs = [
+        "https://i.imgur.com/Qv1i6iu.jpeg",   // Right
+        "https://i.imgur.com/DozXrgb.jpeg",   // Left
+        "https://i.imgur.com/rOS65Sa.png",    // Top
+        "https://i.imgur.com/AeNmcy7.jpeg",   // Bottom
+        "https://i.imgur.com/07p3EMv.jpeg",   // Front
+        "https://i.imgur.com/XH20czc.jpeg"    // Back
+    ];
+
+    const loader = new THREE.TextureLoader();
+
+    /* Keep each material at its own index so faces never get scrambled */
+
+    const materials = new Array(panoramaURLs.length);
+    let loadedCount = 0;
+
+    panoramaURLs.forEach((url, index) => {
+
+        loader.load(
+            url,
+
+            (texture) => {
+
+                texture.colorSpace = THREE.SRGBColorSpace;
+
+                materials[index] = new THREE.MeshBasicMaterial({
+                    map: texture,
+                    side: THREE.BackSide
+                });
+
+                loadedCount++;
+
+                if (loadedCount === panoramaURLs.length) {
+                    createPanorama();
+                }
+            },
+
+            undefined,
+
+            (error) => {
+                console.error("Failed to load panorama texture:", url, error);
+            }
+        );
+    });
+
+    function createPanorama() {
+
+        const panorama = new THREE.Mesh(
+            new THREE.BoxGeometry(100, 100, 100),
+            materials
+        );
+
+        scene.add(panorama);
+
+        animate();
+    }
+
+    function animate() {
+        requestAnimationFrame(animate);
+        scene.rotation.y += 0.0003;
+        renderer.render(scene, camera);
+    }
+
+    window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+
+    /* Lore box: repeat the middle piece to fit the content */
+
+    function buildLoreBox() {
+
+        const top = document.getElementById("loreTop");
+        const middle = document.getElementById("loreMiddle");
+        const bottom = document.getElementById("loreBottom");
+        const content = document.getElementById("boxContent");
+
+        if (!top.complete || !bottom.complete) {
+            setTimeout(buildLoreBox, 50);
+            return;
+        }
+
+        const requiredMiddleHeight =
+            content.offsetHeight -
+            top.getBoundingClientRect().height -
+            bottom.getBoundingClientRect().height;
+
+        const middleImage = new Image();
+
+        middleImage.onload = () => {
+
+            const scaledMiddleHeight =
+                middleImage.height * (middle.offsetWidth / middleImage.width);
+
+            const copies = Math.max(
+                1,
+                Math.ceil(requiredMiddleHeight / scaledMiddleHeight)
+            );
+
+            middle.innerHTML = "";
+
+            for (let i = 0; i < copies; i++) {
+                const piece = document.createElement("img");
+                piece.className = "middlePiece";
+                piece.src = "https://i.imgur.com/C1w2h9j.png";
+                piece.alt = "";
+                middle.appendChild(piece);
+            }
+        };
+
+        middleImage.src = "https://i.imgur.com/C1w2h9j.png";
+    }
+
+    if (document.fonts) {
+        document.fonts.ready.then(buildLoreBox);
+    } else {
+        window.addEventListener("load", buildLoreBox);
+    }
+
+    window.addEventListener("resize", buildLoreBox);
+</script>
+
+</body>
+</html>
