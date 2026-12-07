@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Realm Aesthetics & Societies | ThalSMP 2</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            background: #000;
+        }
+
+        body {
+            overflow-x: hidden;
+            font-family: "Pixelify Sans", sans-serif;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #page {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            box-sizing: border-box;
+            padding: 7vh 0 10vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        #loreBoxContainer {
+            position: relative;
+            width: min(78vw, 950px);
+        }
+
+        #loreTop, #loreBottom {
+            display: block;
+            width: 100%;
+            height: auto;
+            image-rendering: pixelated;
+        }
+
+        #loreMiddle {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .middlePiece {
+            display: block;
+            width: 100%;
+            height: auto;
+            image-rendering: pixelated;
+        }
+
+        #boxContent {
+            position: absolute;
+            left: 8.08%;
+            top: 0;
+            width: 83.83%;
+            box-sizing: border-box;
+            padding: 8% 4% 7%;
+            text-align: center;
+        }
+
+        #pageTitle {
+            margin: 0 0 3vh;
+            font-family: "Press Start 2P", monospace;
+            font-size: clamp(16px, 2.8vw, 34px);
+            line-height: 1.5;
+            color: #386b2b;
+        }
+
+        .introText {
+            margin: 0 auto;
+            max-width: 800px;
+            font-size: clamp(13px, 1.35vw, 18px);
+            line-height: 1.9;
+            color: #6fa85b;
+        }
+
+        .divider {
+            margin: 2.5vh 0;
+            font-size: clamp(13px, 1.4vw, 20px);
+            line-height: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            color: #386b2b;
+        }
+
+        /* ---------- realm sections ---------- */
+
+        .realmIcon {
+            display: block;
+            width: min(14%, 90px);
+            height: auto;
+            margin: 0 auto 1.5vh;
+            image-rendering: pixelated;
+        }
+
+        .realmTitle {
+            margin: 0 0 2vh;
+            font-family: "Press Start 2P", monospace;
+            font-size: clamp(13px, 1.9vw, 24px);
+            line-height: 1.5;
+        }
+
+        .subTitle {
+            margin: 2vh 0 0.8vh;
+            font-size: clamp(15px, 1.6vw, 22px);
+            font-weight: 700;
+        }
+
+        .realmText {
+            margin: 0 auto;
+            max-width: 800px;
+            font-size: clamp(13px, 1.35vw, 18px);
+            line-height: 1.9;
+        }
+
+
+        .realmText + .realmText {
+            margin-top: 1.6vh;
+        }
+
+        .inlineLink {
+            color: inherit;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .inlineLink:hover { text-decoration: none; }
+
+        .inlineLink:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 3px;
+        }
+
+        .placeholder {
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        /* per-realm colors, taken from each realm page */
+        .overworld .realmTitle, .overworld .subTitle { color: #386b2b; }
+        .overworld .realmText { color: #6fa85b; }
+
+        .nether .realmTitle, .nether .subTitle { color: #9e1b32; }
+        .nether .realmText { color: #b52b42; }
+
+        .aether .realmTitle, .aether .subTitle { color: #9a7740; }
+        .aether .realmText { color: #a98750; }
+
+        .otherside .realmTitle, .otherside .subTitle { color: #164b52; }
+        .otherside .realmText { color: #4f9699; }
+
+        .end .realmTitle, .end .subTitle { color: #241338; }
+        .end .realmText { color: #76549A; }
+
+        /* ---------- buttons ---------- */
+
+        .navButton {
+            display: inline-block;
+            margin-top: 3vh;
+            font-family: "Press Start 2P", monospace;
+            font-size: clamp(7px, 0.8vw, 11px);
+            color: #386b2b;
+            text-decoration: none;
+            background: rgba(0, 0, 0, 0.35);
+            border: 2px solid #386b2b;
+            padding: 12px 16px;
+            transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+        }
+
+        .navButton:hover {
+            background: #386b2b;
+            color: #111;
+            transform: scale(1.05);
+        }
+
+        .navButton:active { transform: scale(0.95); }
+
+        .navButton:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 600px) {
+            #page { padding-top: 5vh; padding-bottom: 8vh; }
+            #boxContent { padding: 8%; }
+            .divider { margin: 1.8vh 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="page">
+    <div id="loreBoxContainer">
+
+        <img id="loreTop" src="https://i.imgur.com/rkZjDca.png" alt="">
+        <div id="loreMiddle"></div>
+        <img id="loreBottom" src="https://i.imgur.com/wgdAJjF.png" alt="">
+
+        <div id="boxContent">
+
+            <h1 id="pageTitle">Realm Aesthetics &amp; Societies</h1>
+
+            <p class="introText">Each of the five realms has its own look, its own feeling, and its own way of living. Here is how each realm looks, and how the people who call it home live.</p>
+
+            <div class="divider">✦•······················•✦•······················•✦</div>
+
+            <section class="overworld">
+
+            <img class="realmIcon" src="https://i.imgur.com/viHBHca.png" alt="Overworld">
+
+            <h2 class="realmTitle">The Overworld</h2>
+
+            <div class="subTitle">Aesthetic</div>
+
+            <p class="realmText">The Overworld has a traditional medieval fantasy aesthetic, with castles, kingdoms, villages, and grand stone architecture.</p>
+
+            <div class="subTitle">Society</div>
+
+            <p class="realmText">Its society is largely built around kingdoms and their territories, with a strong sense of community, tradition, and hierarchy.</p>
+
+            <p class="realmText">However, the main kingdom doesn't serve a king or queen. Instead, it serves Sylvara, the Overworld Architect herself. As the creator and highest authority of the realm, she is regarded with great reverence, though she cannot always be present to govern her people directly. Because of this, an appointed leader oversees the kingdom in her absence, acting as her representative and ensuring that her wishes are carried out.</p>
+
+            <p class="realmText">Life in the Overworld is generally centered around nature, agriculture, craftsmanship, and community. While different settlements may have their own customs and ways of life, there is an underlying sense of order and tradition throughout the realm.</p>
+
+            <p class="realmText">Read more about <a class="inlineLink" href="viridelle.html">the Kingdom of Viridelle</a>.</p>
+
+            </section>
+
+            <div class="divider">✦•······················•✦•······················•✦</div>
+
+            <section class="nether">
+
+            <img class="realmIcon" src="https://i.imgur.com/Lwe6PNM.png" alt="Nether">
+
+            <h2 class="realmTitle">The Nether</h2>
+
+            <div class="subTitle">Aesthetic</div>
+
+            <p class="realmText">The Nether has a very industrial, steampunk-inspired aesthetic, filled with factories, machinery, towering structures, and sprawling industrial complexes. Its development is driven by ingenuity and resourcefulness, with its people having learned to make use of the harsh environment around them rather than simply trying to survive it.</p>
+
+            <div class="subTitle">Society</div>
+
+            <p class="realmText">The Nether is a realm of strong emotions and even stronger personalities. Its people aren't particularly afraid of death, especially considering many of them are already dead to some extent. Life and death are viewed a little differently here, and danger is often just another part of everyday existence.</p>
+
+            <p class="realmText">Despite its harsh reputation, the Nether isn't simply a place of violence and cruelty. Its people are passionate, sometimes to an overwhelming degree. That passion can manifest as hatred, anger, and aggression, but it can just as easily manifest as love, loyalty, and devotion. People here tend to feel things deeply, and rarely do anything halfway. Whether it's a rivalry, a friendship, or a romance, the Nether has a way of making everything feel a little more intense.</p>
+
+            </section>
+
+            <div class="divider">✦•······················•✦•······················•✦</div>
+
+            <section class="aether">
+
+            <img class="realmIcon" src="https://i.imgur.com/E2JL5Ia.png" alt="Aether">
+
+            <h2 class="realmTitle">The Aether</h2>
+
+            <div class="subTitle">Aesthetic</div>
+
+            <p class="realmText">The Aether has a Greco-Roman aesthetic, with architecture and society heavily inspired by ancient Greece and Rome, particularly the idea of Mount Olympus. Think grand temples, marble columns, elaborate statues, open courtyards, and beautiful cities built to reflect the divinity of the realm.</p>
+
+            <div class="subTitle">Society</div>
+
+            <p class="realmText">Its population is considerably smaller than those of the Overworld and Nether, and its society is much more structured and orderly. There is a strong emphasis on discipline, tradition, and maintaining harmony throughout the realm. Its people live under the distant, ever-watchful gaze of Nivener, whose authority and expectations shape much of everyday life.</p>
+
+            <p class="realmText">The Aether is, by most accounts, a peaceful and almost idyllic place. Its people have everything they need to live comfortably, and as long as they follow Nivener's rules, there is very little to disrupt their lives. However, that peace comes with expectations. The Aether values order above all else, and those who stray too far from it may find that paradise has its conditions.</p>
+
+            </section>
+
+            <div class="divider">✦•······················•✦•······················•✦</div>
+
+            <section class="otherside">
+
+            <img class="realmIcon" src="https://i.imgur.com/4hB9YGV.png" alt="Otherside">
+
+            <h2 class="realmTitle">The Otherside</h2>
+
+            <div class="subTitle">Aesthetic</div>
+
+            <p class="realmText">The Otherside has a very tribal, rudimentary aesthetic, with simple houses, huts, and small settlements rather than large cities or towns.</p>
+
+            <div class="subTitle">Society</div>
+
+            <p class="realmText">Its people live in small, close-knit congregations, each with their own customs and traditions. Their way of life is relatively simple, with a strong emphasis on community and their connection to the world around them.</p>
+
+            <p class="realmText">The people of the Otherside have a unique relationship with the sculk, viewing it as a gift that should be shared with everyone. What other realms might consider a curse or a disease, they see as something wonderful, believing that all of existence deserves to experience its influence. The sculk is deeply ingrained in their culture and beliefs, shaping much of how they view life and their place in the world.</p>
+
+            <p class="realmText">The realm itself is quiet and somewhat isolated, with little in the way of large-scale development or infrastructure. Its settlements are scattered throughout the landscape, and much of its society revolves around the traditions and beliefs that have been passed down through generations.</p>
+
+            </section>
+
+            <div class="divider">✦•······················•✦•······················•✦</div>
+
+            <section class="end">
+
+            <img class="realmIcon" src="https://i.imgur.com/LZiGKoN.png" alt="End">
+
+            <h2 class="realmTitle">The End</h2>
+
+            <div class="subTitle">Aesthetic</div>
+
+            <p class="realmText">The End has an almost futuristic aesthetic, but specifically the kind of future people in the past imagined. Think impossibly tall buildings, strange and elaborate architecture, glowing structures, and flying vehicles (End ships). Its cities are grand, almost otherworldly places that feel as though they've been built with technology and knowledge far beyond what the other realms possess.</p>
+
+            <p class="realmText">Outside of its cities, however, the End is an incredibly quiet and still place. Its vast landscapes can feel almost entirely abandoned, with little sign of life or activity.</p>
+
+            <div class="subTitle">Society</div>
+
+            <p class="realmText">It's an unusual contrast to the civilization that exists within its cities, where everything seems to move at a hundred miles an hour. When you enter an End City, everything changes. These were once bustling places, filled with people going about their daily lives, busy streets, commerce, and all the activity you'd expect from a highly developed society. There was always somewhere to be and something to do, and the cities rarely seemed to rest.</p>
+
+            <p class="realmText">Or at least, they were.</p>
+
+            <p class="realmText">Something happened in the End recently, and now even its cities have fallen silent. The once-bustling streets have been emptied, and the advanced civilization that called them home has seemingly vanished. What remains is a realm of abandoned wonders, where the silence feels almost as unnatural as the structures themselves.</p>
+
+            </section>
+
+            <div class="divider">✦•······················•✦•······················•✦</div>
+
+            <a class="navButton" href="relms.html">Return to Realms</a>
+
+        </div>
+    </div>
+</div>
+
+
+<script type="module">
+    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
+
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+        75,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        100
+    );
+
+    camera.position.set(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    renderer.domElement.style.position = "fixed";
+    renderer.domElement.style.top = "0";
+    renderer.domElement.style.left = "0";
+    renderer.domElement.style.width = "100vw";
+    renderer.domElement.style.height = "100vh";
+    renderer.domElement.style.pointerEvents = "none";
+    renderer.domElement.style.zIndex = "0";
+
+    document.body.appendChild(renderer.domElement);
+
+    /* Overworld panorama (same images as the realm picker) */
+
+    const panoramaURLs = [
+        "https://i.imgur.com/Qv1i6iu.jpeg",   // Right
+        "https://i.imgur.com/DozXrgb.jpeg",   // Left
+        "https://i.imgur.com/rOS65Sa.png",    // Top
+        "https://i.imgur.com/AeNmcy7.jpeg",   // Bottom
+        "https://i.imgur.com/07p3EMv.jpeg",   // Front
+        "https://i.imgur.com/XH20czc.jpeg"    // Back
+    ];
+
+    const loader = new THREE.TextureLoader();
+
+    /* Keep each material at its own index so faces never get scrambled */
+
+    const materials = new Array(panoramaURLs.length);
+    let loadedCount = 0;
+
+    panoramaURLs.forEach((url, index) => {
+
+        loader.load(
+            url,
+
+            (texture) => {
+
+                texture.colorSpace = THREE.SRGBColorSpace;
+
+                materials[index] = new THREE.MeshBasicMaterial({
+                    map: texture,
+                    side: THREE.BackSide
+                });
+
+                loadedCount++;
+
+                if (loadedCount === panoramaURLs.length) {
+                    createPanorama();
+                }
+            },
+
+            undefined,
+
+            (error) => {
+                console.error("Failed to load panorama texture:", url, error);
+            }
+        );
+    });
+
+    function createPanorama() {
+
+        const panorama = new THREE.Mesh(
+            new THREE.BoxGeometry(100, 100, 100),
+            materials
+        );
+
+        scene.add(panorama);
+
+        animate();
+    }
+
+    function animate() {
+        requestAnimationFrame(animate);
+        scene.rotation.y += 0.0003;
+        renderer.render(scene, camera);
+    }
+
+    window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+
+    /* Lore box: repeat the middle piece to fit the content */
+
+    function buildLoreBox() {
+
+        const top = document.getElementById("loreTop");
+        const middle = document.getElementById("loreMiddle");
+        const bottom = document.getElementById("loreBottom");
+        const content = document.getElementById("boxContent");
+
+        if (!top.complete || !bottom.complete) {
+            setTimeout(buildLoreBox, 50);
+            return;
+        }
+
+        const requiredMiddleHeight =
+            content.offsetHeight -
+            top.getBoundingClientRect().height -
+            bottom.getBoundingClientRect().height;
+
+        const middleImage = new Image();
+
+        middleImage.onload = () => {
+
+            const scaledMiddleHeight =
+                middleImage.height * (middle.offsetWidth / middleImage.width);
+
+            const copies = Math.max(
+                1,
+                Math.ceil(requiredMiddleHeight / scaledMiddleHeight)
+            );
+
+            middle.innerHTML = "";
+
+            for (let i = 0; i < copies; i++) {
+                const piece = document.createElement("img");
+                piece.className = "middlePiece";
+                piece.src = "https://i.imgur.com/C1w2h9j.png";
+                piece.alt = "";
+                middle.appendChild(piece);
+            }
+        };
+
+        middleImage.src = "https://i.imgur.com/C1w2h9j.png";
+    }
+
+    if (document.fonts) {
+        document.fonts.ready.then(buildLoreBox);
+    } else {
+        window.addEventListener("load", buildLoreBox);
+    }
+
+    window.addEventListener("resize", buildLoreBox);
+</script>
+
+</body>
+</html>
